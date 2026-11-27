@@ -1,6 +1,8 @@
 # orca.yaml and .worktreeinclude reference
 
-This summarizes the Orca docs (`docs/model/orca-yaml.mdx` in stablyai/orca).
+This summarizes the Orca docs (`docs/site/content/docs/model/orca-yaml.mdx` in stablyai/orca). It is a fallback: the skill fetches the live docs on every run and they win when they differ.
+
+Live source: https://raw.githubusercontent.com/stablyai/orca/main/docs/site/content/docs/model/orca-yaml.mdx
 
 ## orca.yaml keys (all optional)
 
@@ -9,12 +11,13 @@ This summarizes the Orca docs (`docs/model/orca-yaml.mdx` in stablyai/orca).
 | `scripts.setup` | Script string (a `|` block works). Runs in the new worktree after creation. |
 | `scripts.archive` | Script string. Runs in the worktree before archive or removal. |
 | `scripts.<other>` | Additional on-demand scripts. |
-| `setupAgentStartupPolicy` | `start-immediately` (default) or `wait-for-setup`. |
+| `setupAgentStartupPolicy` | `start-immediately` (default) or `wait-for-setup`. A local **wait** setting in Orca still takes precedence. Always ask the user. |
 | `issueCommand` | Template for linked issues; supports `{{artifact_url}}` and `{{issue}}`. |
 | `defaultTabs` | List of `{title, command, color}`. The first tab's command is replaced when an agent launches. |
 | `worktree.sharedDirectories` | Repo-relative directories that exist and are gitignored. They are linked, not copied. |
 | `environmentRecipes` | Recipes for per-workspace cloud environments. |
 
+- `setupRunPolicy` and `commandSourcePolicy` are Settings values, not `orca.yaml` keys.
 - Invalid YAML or a duplicate key rejects the whole file.
 - The file is limited to 256 KiB, and each string field to 64 KiB.
 - On macOS/Linux, setup runs as Bash with `set -e`.
